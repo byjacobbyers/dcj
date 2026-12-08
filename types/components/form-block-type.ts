@@ -6,7 +6,9 @@ export type FormBlockFormData = {
   email: string
   message: string
   isAnonymous: boolean
+  notSoliciting: boolean
   website?: string
+  aiDisclosure?: boolean
 }
 
 export type FormBlockProps = {

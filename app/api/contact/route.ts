@@ -77,10 +77,23 @@ export async function POST(request: Request) {
     const email = typeof body.email === 'string' ? body.email : ''
     const message = typeof body.message === 'string' ? body.message : ''
     const isAnonymous = Boolean(body.isAnonymous)
+    const notSoliciting = Boolean(body.notSoliciting)
     const website = typeof body.website === 'string' ? body.website : ''
+    const aiDisclosure = Boolean(body.aiDisclosure)
 
-    if (website.trim().length > 0) {
+    // Honeypots: pretend success so the sender believes it went through.
+    if (website.trim().length > 0 || aiDisclosure) {
       return Response.json({ success: true })
+    }
+
+    if (!notSoliciting) {
+      return Response.json(
+        {
+          error:
+            'Please confirm your message is about the jam and not a business pitch',
+        },
+        { status: 400 }
+      )
     }
 
     if (!message.trim()) {
