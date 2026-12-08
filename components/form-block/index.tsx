@@ -59,7 +59,7 @@ export default function FormBlock({
     }
 
     if (!formData.notSoliciting) {
-      newErrors.notSoliciting = 'Please confirm this message is not a service offer'
+      newErrors.notSoliciting = 'Please confirm this message is not a business pitch'
     }
 
     setErrors(newErrors)
@@ -229,12 +229,12 @@ export default function FormBlock({
                   />
                   <div className="space-y-0.5">
                     <Label htmlFor="not-soliciting">
-                      I am not offering or selling services to Denver Contact Jam
+                      My message is about the jam, not a business pitch
                     </Label>
                     <p className="text-sm text-muted-foreground">
-                      This form is for messages about the jam. We are not seeking SEO,
-                      web, marketing, or other business services, and solicitations
-                      will not receive a reply.
+                      Feedback, questions, and offers to teach or facilitate are all
+                      welcome. We are not seeking SEO, web, marketing, or other
+                      business services, and those pitches will not receive a reply.
                     </p>
                   </div>
                 </div>
