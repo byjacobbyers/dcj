@@ -64,6 +64,15 @@ export default defineType({
       description:
         'Adds a Print document button at the top of the event page. Printing uses a clean light layout with the booking link written out.',
     }),
+    defineField({
+      title: 'Show "Copy for AI" button',
+      name: 'showCopyForAiButton',
+      type: 'boolean',
+      group: 'event',
+      initialValue: false,
+      description:
+        'Adds a Copy for AI button next to Print document. It copies this event page as clean Markdown, ready to paste into an AI chat.',
+    }),
     defineField({ title: 'Location', name: 'location', type: 'string', group: 'event' }),
     defineField({
       title: 'Price',

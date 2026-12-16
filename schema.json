@@ -4893,6 +4893,13 @@
         },
         "optional": true
       },
+      "showCopyForAiButton": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
       "location": {
         "type": "objectAttribute",
         "value": {
@@ -5362,6 +5369,13 @@
         "optional": true
       },
       "showPrintButton": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "showCopyForAiButton": {
         "type": "objectAttribute",
         "value": {
           "type": "boolean"

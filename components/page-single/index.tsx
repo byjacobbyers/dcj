@@ -1,3 +1,4 @@
+import CopyForAiButton from '@/components/copy-for-ai-button'
 import PageBackdrop from '@/components/page-backdrop'
 import PrintButton from '@/components/print-button'
 import Sections from '@/components/sections'
@@ -29,10 +30,11 @@ export default function Page({ page }: PageSingleProps) {
           isSilk ? 'bg-transparent' : 'bg-background',
         )}
       >
-        {page.showPrintButton ? (
+        {page.showPrintButton || page.showCopyForAiButton ? (
           <div className="flex w-full justify-center px-5 pt-8 print:hidden">
-            <div className="container flex justify-end">
-              <PrintButton />
+            <div className="container flex justify-end gap-3">
+              {page.showPrintButton ? <PrintButton /> : null}
+              {page.showCopyForAiButton ? <CopyForAiButton /> : null}
             </div>
           </div>
         ) : null}

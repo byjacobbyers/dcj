@@ -16,6 +16,7 @@ export const pageQuery = defineQuery(`*[_type == "page" && slug.current == $slug
   "slug": slug.current,
   backgroundColor,
   showPrintButton,
+  showCopyForAiButton,
   seo {
     ...,
     shareGraphic { ${imageQuery} }

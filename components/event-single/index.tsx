@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import CopyForAiButton from '@/components/copy-for-ai-button'
 import EventDetails from '@/components/event-details'
 import PrintButton from '@/components/print-button'
 import SanityImage from '@/components/sanity-image'
@@ -22,14 +23,24 @@ export default function EventSingle({ event }: EventSingleProps) {
     )
   }
 
-  const { title, image, eventType, soldOut, sections = [], showPrintButton, ...details } = event
+  const {
+    title,
+    image,
+    eventType,
+    soldOut,
+    sections = [],
+    showPrintButton,
+    showCopyForAiButton,
+    ...details
+  } = event
   const typeLabel = eventType ? EVENT_TYPE_LABELS[eventType] : null
 
   return (
     <article className="flex w-full flex-col items-center pb-12">
-      {showPrintButton ? (
-        <div className="container flex w-full justify-end px-5 pt-6 print:hidden">
-          <PrintButton />
+      {showPrintButton || showCopyForAiButton ? (
+        <div className="container flex w-full justify-end gap-3 px-5 pt-6 print:hidden">
+          {showPrintButton ? <PrintButton /> : null}
+          {showCopyForAiButton ? <CopyForAiButton /> : null}
         </div>
       ) : null}
       <header className="container flex flex-col items-center px-5 pt-12 pb-10 text-center md:pt-16">
