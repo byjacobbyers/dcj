@@ -4886,6 +4886,13 @@
         },
         "optional": true
       },
+      "showPrintButton": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
       "location": {
         "type": "objectAttribute",
         "value": {
@@ -5351,6 +5358,13 @@
               "value": "secondary"
             }
           ]
+        },
+        "optional": true
+      },
+      "showPrintButton": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
         },
         "optional": true
       },

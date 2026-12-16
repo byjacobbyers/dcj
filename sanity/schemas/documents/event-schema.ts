@@ -55,6 +55,15 @@ export default defineType({
       group: 'event',
       initialValue: false,
     }),
+    defineField({
+      title: 'Show "Print document" button',
+      name: 'showPrintButton',
+      type: 'boolean',
+      group: 'event',
+      initialValue: false,
+      description:
+        'Adds a Print document button at the top of the event page. Printing uses a clean light layout with the booking link written out.',
+    }),
     defineField({ title: 'Location', name: 'location', type: 'string', group: 'event' }),
     defineField({
       title: 'Price',

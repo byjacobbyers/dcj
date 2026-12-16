@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import EventDetails from '@/components/event-details'
+import PrintButton from '@/components/print-button'
 import SanityImage from '@/components/sanity-image'
 import Sections from '@/components/sections'
 import type { EventSingleProps } from '@/types/components/event-single-type'
@@ -21,15 +22,20 @@ export default function EventSingle({ event }: EventSingleProps) {
     )
   }
 
-  const { title, image, eventType, soldOut, sections = [], ...details } = event
+  const { title, image, eventType, soldOut, sections = [], showPrintButton, ...details } = event
   const typeLabel = eventType ? EVENT_TYPE_LABELS[eventType] : null
 
   return (
     <article className="flex w-full flex-col items-center pb-12">
+      {showPrintButton ? (
+        <div className="container flex w-full justify-end px-5 pt-6 print:hidden">
+          <PrintButton />
+        </div>
+      ) : null}
       <header className="container flex flex-col items-center px-5 pt-12 pb-10 text-center md:pt-16">
         <Link
           href="/events"
-          className="mb-6 text-small tracking-wider text-muted-foreground uppercase no-underline hover:text-foreground"
+          className="mb-6 text-small tracking-wider text-muted-foreground uppercase no-underline hover:text-foreground print:hidden"
         >
           ← All events
         </Link>
@@ -54,7 +60,7 @@ export default function EventSingle({ event }: EventSingleProps) {
         }
       >
         {image ? (
-          <div className="overflow-hidden rounded-md border border-border">
+          <div className="event-poster overflow-hidden rounded-md border border-border">
             <SanityImage
               image={image}
               fill={false}

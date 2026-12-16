@@ -1,4 +1,5 @@
 import PageBackdrop from '@/components/page-backdrop'
+import PrintButton from '@/components/print-button'
 import Sections from '@/components/sections'
 import { cn } from '@/lib/utils'
 import type { PageSingleProps } from '@/types/components/page-single-type'
@@ -28,6 +29,13 @@ export default function Page({ page }: PageSingleProps) {
           isSilk ? 'bg-transparent' : 'bg-background',
         )}
       >
+        {page.showPrintButton ? (
+          <div className="flex w-full justify-center px-5 pt-8 print:hidden">
+            <div className="container flex justify-end">
+              <PrintButton />
+            </div>
+          </div>
+        ) : null}
         <Sections body={sections ?? []} />
       </main>
     </div>

@@ -28,7 +28,7 @@ export default function Footer({ navigation, site }: FooterProps) {
   })
 
   return (
-    <footer className="px-4 py-6">
+    <footer className="px-4 py-6 print:hidden">
       <div className="flex items-end justify-between flex-wrap gap-4">
         <div className="flex flex-col gap-1">
           <small className="text-sm">

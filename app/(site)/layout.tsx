@@ -95,10 +95,10 @@ export default async function SiteLayout({
         {site && <OrganizationJsonLd site={site} />}
         {isEnabled && <PreviewBar />}
         <SmoothScrollProvider>
-          <div className="flex flex-col gap-2 z-40">
+          <div className="flex flex-col gap-2 z-40 print:hidden">
             <AnnouncementBar announcement={announcement} />
           </div>
-          <div className="sticky top-0 z-50 flex shrink-0 flex-col">
+          <div className="sticky top-0 z-50 flex shrink-0 flex-col print:hidden">
             <Header navigation={headerNav} />
           </div>
           <div className="flex min-h-0 flex-1 flex-col">
