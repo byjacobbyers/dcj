@@ -3453,23 +3453,27 @@ export type EventQueryResult = {
 
 // Source: sanity/queries/documents/og-route-query.ts
 // Variable: ogRouteDataQuery
-// Query: {  "doc": *[_type == $docType && slug.current == $slug][0] {    title,    seo {  metaTitle,  "ogImageHeading": coalesce(autoShareImage.heading, ogImageHeading),  "ogImageBackground": coalesce(autoShareImage.background, ogImageBackground),  shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  autoShareImage { heading, background }}  },  "site": *[_type == "site"][0] {    title,    organizationJsonLd { name },    seo {  metaTitle,  "ogImageHeading": coalesce(autoShareImage.heading, ogImageHeading),  "ogImageBackground": coalesce(autoShareImage.background, ogImageBackground),  shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  autoShareImage { heading, background }}  }}
+// Query: {  "doc": *[_type == $docType && slug.current == $slug][0] {    title,    eventType,    seo {  metaTitle,  "ogImageHeading": coalesce(autoShareImage.heading, ogImageHeading),  "ogImageBackground": coalesce(autoShareImage.background, ogImageBackground),  shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  autoShareImage { heading, background }}  },  "site": *[_type == "site"][0] {    title,    organizationJsonLd { name },    seo {  metaTitle,  "ogImageHeading": coalesce(autoShareImage.heading, ogImageHeading),  "ogImageBackground": coalesce(autoShareImage.background, ogImageBackground),  shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  autoShareImage { heading, background }}  }}
 export type OgRouteDataQueryResult = {
   doc:
     | {
         title: null;
+        eventType: null;
         seo: null;
       }
     | {
         title: string;
+        eventType: null;
         seo: null;
       }
     | {
         title: string | null;
+        eventType: null;
         seo: null;
       }
     | {
         title: string;
+        eventType: null;
         seo: {
           metaTitle: string | null;
           ogImageHeading: SimpleText | null;
@@ -3508,6 +3512,46 @@ export type OgRouteDataQueryResult = {
       }
     | {
         title: string | null;
+        eventType: null;
+        seo: {
+          metaTitle: string | null;
+          ogImageHeading: SimpleText | null;
+          ogImageBackground: "primary" | "secondary" | "wave" | null;
+          shareGraphic: {
+            alt: string | null;
+            crop: {
+              _type: "sanity.imageCrop";
+              top: number;
+              bottom: number;
+              left: number;
+              right: number;
+            } | null;
+            hotspot: {
+              x: number;
+              y: number;
+            } | null;
+            asset: {
+              _id: string;
+              url: string;
+              metadata: {
+                dimensions: {
+                  aspectRatio: number;
+                  height: number;
+                  width: number;
+                } | null;
+                lqip: string | null;
+              } | null;
+            } | null;
+          } | null;
+          autoShareImage: {
+            heading: SimpleText | null;
+            background: "primary" | "secondary" | "wave" | null;
+          } | null;
+        } | null;
+      }
+    | {
+        title: string;
+        eventType: "jam" | "series" | "workshop" | null;
         seo: {
           metaTitle: string | null;
           ogImageHeading: SimpleText | null;

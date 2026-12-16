@@ -8,8 +8,17 @@ import { cleanStega } from '@/lib/stega'
 
 const OG_FALLBACK_LABEL = 'Denver Contact Jam'
 
+/** Mirrors EVENT_TYPE_LABELS in components/event-single. */
+const OG_EVENT_TYPE_LABELS: Record<string, string> = {
+  series: 'Series',
+  workshop: 'Workshop',
+  jam: 'Jam / Practice',
+}
+
 export type OgRouteDoc = {
   title?: string
+  /** Events only: series | workshop | jam */
+  eventType?: string | null
   seo?: {
     metaTitle?: string
     ogImageHeading?: unknown
@@ -96,6 +105,8 @@ export async function createOgImageResponse({
   const loaded = await loadOgFonts()
   const fonts = loaded.length > 0 ? loaded : undefined
 
+  const eventTypeLabel = OG_EVENT_TYPE_LABELS[cleanStega(doc?.eventType || '')] ?? null
+
   return new ImageResponse(
     (
       <div
@@ -120,6 +131,19 @@ export async function createOgImageResponse({
             height={630}
             style={{ position: 'absolute', top: 0, left: 0, width: 1200, height: 630 }}
           />
+        ) : null}
+        {/* Event type eyebrow mirrors the bottom wordmark, top-left */}
+        {eventTypeLabel ? (
+          <div
+            style={{
+              fontSize: 30,
+              fontWeight: 400,
+              lineHeight: 1.15,
+              fontFamily: 'Major Mono Display',
+            }}
+          >
+            {eventTypeLabel.toUpperCase()}
+          </div>
         ) : null}
         <div
           style={{

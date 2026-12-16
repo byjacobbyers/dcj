@@ -14,6 +14,7 @@ const seoOgProjection = groq`{
 export const ogRouteDataQuery = defineQuery(`{
   "doc": *[_type == $docType && slug.current == $slug][0] {
     title,
+    eventType,
     seo ${seoOgProjection}
   },
   "site": *[_type == "site"][0] {
