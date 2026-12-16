@@ -432,3 +432,61 @@
   pointer-events: none;
   /* Optional: add radial gradient or animation for ripple effect */
 }
+
+/* ---------------------------------------------------------------------------
+   Print: pages come out as light documents. The palette flip lives in
+   generated/tokens.css (built from tokens/color.json); these rules handle
+   layout, type scale, and what stays off the paper. */
+@media print {
+  @page {
+    margin: 0.7in;
+  }
+
+  :root,
+  .dark {
+    --type-display-size: 2.5rem;
+    --type-h1-size: 2rem;
+    --type-h2-size: 1.6rem;
+    --type-h3-size: 1.3rem;
+    --type-h4-size: 1.1rem;
+    --type-body-lg-size: 1.05rem;
+    --type-body-size: 0.95rem;
+    --type-small-size: 0.8rem;
+  }
+
+  html,
+  body {
+    background: var(--background);
+  }
+
+  /* Keep event posters small enough to share the first page with the title. */
+  .event-poster {
+    border: none;
+  }
+  .event-poster img {
+    max-height: 6.5in;
+    width: auto;
+    margin-inline: auto;
+  }
+
+  /* Interactive and ambient blocks make no sense on paper. */
+  .form-block,
+  .embed-block,
+  .video-block,
+  .events-block,
+  .cover-video {
+    display: none !important;
+  }
+
+  .content h1,
+  .content h2,
+  .content h3,
+  .content h4 {
+    break-after: avoid;
+  }
+
+  .content li,
+  .content blockquote {
+    break-inside: avoid;
+  }
+}

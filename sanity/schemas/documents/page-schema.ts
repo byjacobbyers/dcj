@@ -56,6 +56,15 @@ export default defineType({
       initialValue: 'primary',
     }),
     defineField({
+      title: 'Show "Print document" button',
+      name: 'showPrintButton',
+      type: 'boolean',
+      group: 'page',
+      initialValue: false,
+      description:
+        'Adds a Print document button above the first section. Printing uses a clean light layout — meant for document pages like agreements, protocols, and the waiver.',
+    }),
+    defineField({
       name: 'sections',
       type: 'sections',
       group: 'page',

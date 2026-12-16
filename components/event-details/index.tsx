@@ -68,11 +68,12 @@ export default function EventDetails({
         </div>
       ) : canBook ? (
         <div className="mt-6 border-t border-border pt-6">
-          <Button asChild className="w-full no-underline sm:w-auto">
+          <Button asChild className="w-full no-underline sm:w-auto print:hidden">
             <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
               {bookingLabel?.trim() || 'Reserve your spot'}
             </a>
           </Button>
+          <p className="hidden text-body break-all print:block">Sign up: {bookingUrl}</p>
         </div>
       ) : null}
     </Card>

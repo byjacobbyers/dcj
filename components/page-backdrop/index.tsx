@@ -14,7 +14,7 @@ const Silk = dynamic(() => import('@/components/effects/silk'), { ssr: false })
 export default function PageBackdrop({ className }: { className?: string }) {
   return (
     <div
-      className={cn('pointer-events-none fixed inset-0 z-0 overflow-hidden', className)}
+      className={cn('pointer-events-none fixed inset-0 z-0 overflow-hidden print:hidden', className)}
       aria-hidden
     >
       <div className="h-full min-h-0 w-full" data-page-backdrop-root>
