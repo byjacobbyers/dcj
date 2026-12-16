@@ -31,6 +31,7 @@ export const eventQuery = defineQuery(`*[_type == "event" && slug.current == $sl
   eventType,
   soldOut,
   showPrintButton,
+  showCopyForAiButton,
   location,
   price,
   registration,

@@ -65,6 +65,15 @@ export default defineType({
         'Adds a Print document button above the first section. Printing uses a clean light layout — meant for document pages like agreements, protocols, and the waiver.',
     }),
     defineField({
+      title: 'Show "Copy for AI" button',
+      name: 'showCopyForAiButton',
+      type: 'boolean',
+      group: 'page',
+      initialValue: false,
+      description:
+        'Adds a Copy for AI button next to Print document. It copies this page as clean Markdown, ready to paste into an AI chat.',
+    }),
+    defineField({
       name: 'sections',
       type: 'sections',
       group: 'page',

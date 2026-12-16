@@ -16,6 +16,7 @@ export type EventSingleData = {
   bookingLabel?: string
   contact?: string
   showPrintButton?: boolean
+  showCopyForAiButton?: boolean
 }
 
 export type EventSingleProps = {
