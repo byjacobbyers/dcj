@@ -9,6 +9,11 @@ const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET
 
 export default defineCliConfig({
   api: { projectId, dataset },
+  app: {
+    organizationId: 'oglfLPmlY',
+    entry: './apps/reports/src/App.tsx',
+    title: 'Jam Reports',
+  },
   typegen: {
     path: './sanity/queries/**/*.{ts,tsx}',
     schema: './schema.json',
