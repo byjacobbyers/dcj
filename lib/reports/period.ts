@@ -38,6 +38,25 @@ function firstOfMonth(date: string, monthsBack = 0): string {
   return new Date(Date.UTC(y, m - 1 - monthsBack, 1)).toISOString().slice(0, 10)
 }
 
+const ISO_MONTH = /^\d{4}-\d{2}$/
+
+export function isIsoMonth(value: unknown): value is string {
+  if (typeof value !== 'string' || !ISO_MONTH.test(value)) return false
+  const month = Number(value.slice(5, 7))
+  return month >= 1 && month <= 12
+}
+
+/** The calendar month `YYYY-MM`, and the month before it for comparison. */
+export function monthPeriod(month: string): { month: Period; previous: Period } {
+  const [y, m] = month.split('-').map(Number)
+  const first = (monthIndex: number) =>
+    new Date(Date.UTC(y, monthIndex, 1)).toISOString().slice(0, 10)
+  return {
+    month: { start: first(m - 1), end: first(m) },
+    previous: { start: first(m - 2), end: first(m - 1) },
+  }
+}
+
 /**
  * The 7 days before `today` (the report runs Tuesday morning, so Tuesday to
  * Monday), plus the 4 weeks before that for the comparison average.

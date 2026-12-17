@@ -58,3 +58,15 @@ export async function fetchSignins(period: Period): Promise<SigninRow[]> {
     firstDate: r.first_date,
   }))
 }
+
+/** Every month (YYYY-MM, Denver time) that has at least one sign-in, newest first. */
+export async function fetchSigninMonths(): Promise<string[]> {
+  const sql = getSql()
+  const rows = (await sql`
+    SELECT DISTINCT
+      to_char((signed_in_at::timestamptz AT TIME ZONE 'America/Denver')::date, 'YYYY-MM') AS month
+    FROM signins
+    ORDER BY month DESC
+  `) as Array<{ month: string }>
+  return rows.map((r) => r.month)
+}
