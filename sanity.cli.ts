@@ -14,6 +14,10 @@ export default defineCliConfig({
     entry: './apps/reports/src/App.tsx',
     title: 'Jam Reports',
   },
+  deployment: {
+    appId: 'enaeg6puln0uwhnm2ku57ds7',
+    autoUpdates: true,
+  },
   typegen: {
     path: './sanity/queries/**/*.{ts,tsx}',
     schema: './schema.json',
