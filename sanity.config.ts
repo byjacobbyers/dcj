@@ -20,6 +20,7 @@ import {
 import { apiVersion, dataset, projectId } from './sanity/env'
 import { schema } from './sanity/schemas'
 import { structure } from './sanity/structure'
+import { reportsTool } from './sanity/tools/reports-tool'
 
 const baseUrl = getPublicSiteUrl()
 
@@ -82,6 +83,7 @@ export default defineConfig({
     }),
     visionTool({ defaultApiVersion: apiVersion }),
   ],
+  tools: (prev) => [...prev, reportsTool()],
   document: {
     actions: (prev, context) =>
       SECTION_DOC_TYPES.has(context.schemaType)
