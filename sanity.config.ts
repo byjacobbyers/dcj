@@ -30,7 +30,7 @@ const baseUrl = getPublicSiteUrl()
  * announcements and retired types (post) are reachable from their structure
  * panes — or nowhere, on purpose — so they only add noise to the menu.
  */
-const GLOBAL_NEW_DOCUMENT_TYPES = new Set(['page', 'event', 'team'])
+const GLOBAL_NEW_DOCUMENT_TYPES = new Set(['page', 'event'])
 
 export default defineConfig({
   name: 'default',
