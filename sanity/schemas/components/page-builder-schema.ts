@@ -15,7 +15,6 @@ export default defineField({
     { type: 'galleryBlock' },
     { type: 'faqBlock' },
     { type: 'splitScrollBlock' },
-    { type: 'postsBlock' },
     { type: 'eventsBlock' },
     { type: 'teamMemberBlock' },
     { type: 'columnBlock' },

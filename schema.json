@@ -4146,21 +4146,6 @@
             },
             "rest": {
               "type": "inline",
-              "name": "postsBlock"
-            }
-          },
-          {
-            "type": "object",
-            "attributes": {
-              "_key": {
-                "type": "objectAttribute",
-                "value": {
-                  "type": "string"
-                }
-              }
-            },
-            "rest": {
-              "type": "inline",
               "name": "eventsBlock"
             }
           },

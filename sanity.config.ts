@@ -24,6 +24,14 @@ import { reportsTool } from './sanity/tools/reports-tool'
 
 const baseUrl = getPublicSiteUrl()
 
+/**
+ * Document types offered in the global "+" (new document) menu: only content
+ * authored from scratch. Singletons (site settings), navigation, redirects,
+ * announcements and retired types (post) are reachable from their structure
+ * panes — or nowhere, on purpose — so they only add noise to the menu.
+ */
+const GLOBAL_NEW_DOCUMENT_TYPES = new Set(['page', 'event', 'team'])
+
 export default defineConfig({
   name: 'default',
   title: 'Denver Contact Jam',
@@ -67,21 +75,16 @@ export default defineConfig({
               ],
             }),
           },
-          post: {
-            select: { title: 'title', slug: 'slug.current' },
-            resolve: (doc) => ({
-              locations: [
-                {
-                  title: doc?.title || 'Untitled',
-                  href: `/posts/${doc?.slug || ''}`,
-                },
-              ],
-            }),
-          },
         },
       },
     }),
-    visionTool({ defaultApiVersion: apiVersion }),
+    // Vision is a developer query console. Next inlines NODE_ENV into the
+    // Studio bundle at build time, so it is simply absent from production.
+    // This declutters the toolbar; it is not an access control, since anyone
+    // who can open the Studio can still query the API directly.
+    ...(process.env.NODE_ENV === 'development'
+      ? [visionTool({ defaultApiVersion: apiVersion })]
+      : []),
   ],
   tools: (prev) => [...prev, reportsTool()],
   document: {
@@ -91,9 +94,20 @@ export default defineConfig({
         : prev,
     newDocumentOptions: (prev, { creationContext }) => {
       if (creationContext.type === 'global') {
-        return prev.filter((template) => template.templateId !== 'mux.videoAsset')
+        return prev.filter((template) => GLOBAL_NEW_DOCUMENT_TYPES.has(template.templateId))
       }
+      // Other contexts (reference fields, structure panes) must keep every
+      // template, or creating e.g. a redirect from its pane would break.
       return prev
     },
+  },
+  tasks: {
+    enabled: false,
+  },
+  releases: {
+    enabled: false,
+  },
+  scheduledDrafts: {
+    enabled: false,
   },
 })

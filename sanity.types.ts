@@ -592,9 +592,6 @@ export type Sections = Array<
     } & SplitScrollBlock)
   | ({
       _key: string;
-    } & PostsBlock)
-  | ({
-      _key: string;
     } & EventsBlock)
   | ({
       _key: string;
@@ -2888,16 +2885,6 @@ export type EventQueryResult = {
       }
     | {
         _key: string;
-        _type: "postsBlock";
-        active?: boolean;
-        anchor?: string;
-        sectionPadding?: "default" | "none" | "small" | "tiny";
-        backgroundColor?: "primary" | "secondary" | "transparent";
-        title?: string;
-        count?: number;
-      }
-    | {
-        _key: string;
         _type: "spacerBlock";
         active?: boolean;
         anchor?: string;
@@ -5032,16 +5019,6 @@ export type PageQueryResult = {
           | "max-w-md"
           | "max-w-sm"
           | "max-w-xl";
-      }
-    | {
-        _key: string;
-        _type: "postsBlock";
-        active?: boolean;
-        anchor?: string;
-        sectionPadding?: "default" | "none" | "small" | "tiny";
-        backgroundColor?: "primary" | "secondary" | "transparent";
-        title?: string;
-        count?: number;
       }
     | {
         _key: string;
