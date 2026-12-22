@@ -36,6 +36,7 @@ const DEFAULT_AUTO_ASPECT = '16 / 9'
 
 export default function CoverVideo({
   active = true,
+  fileUrl,
   componentIndex = 0,
   sectionPadding,
   anchor,
@@ -142,7 +143,7 @@ export default function CoverVideo({
         : vimeoUrl ?? null
       : null
 
-  if (!muxPlaybackId && !vimeoUrlValue) return null
+  if (!fileUrl && !muxPlaybackId && !vimeoUrlValue) return null
 
   let sectionAspectStyle: CSSProperties | undefined
   if (isAutoHeight) {
@@ -180,7 +181,16 @@ export default function CoverVideo({
       style={sectionAspectStyle}
     >
       <div className="absolute inset-0 z-0 overflow-hidden">
-        {videoProviderValue === 'mux' && muxPlaybackId ? (
+        {fileUrl ? (
+          <video
+            src={fileUrl}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="h-full w-full object-cover"
+          />
+        ) : videoProviderValue === 'mux' && muxPlaybackId ? (
           <MuxPlayer
             playbackId={muxPlaybackId}
             streamType="on-demand"

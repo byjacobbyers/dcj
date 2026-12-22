@@ -34,6 +34,7 @@ import {
   fixtureMember,
   fixturePosts,
   fixtureEvents,
+  fixtureVideoFileUrl,
   fixtureVimeoUrl,
   pt,
   ptBlocks,
@@ -104,12 +105,13 @@ export function CoverPlayground() {
         <CoverBlock
           componentIndex={0}
           backgroundType={values.backgroundType as 'image' | 'color'}
+          image={fixtureImage}
           height={values.height as 'auto' | 'full' | 'half'}
           backgroundColor={values.backgroundColor as SectionBackgroundColor}
           contentPosition={values.contentPosition}
           content={ptBlocks([
             { text: 'Cover block', style: 'h1' },
-            { text: 'Full-bleed media with overlay content. Image slot falls back to a placeholder.' },
+            { text: 'Full-bleed media with overlay content.' },
           ])}
           cta={fixtureCta}
         />
@@ -132,22 +134,21 @@ export function CoverVideoPlayground() {
       id="cover-video"
       title="Cover video"
       type="coverVideo"
-      note={`Big Buck Bunny (CC-BY Blender) · ${values.height} · ${values.contentPosition}`}
+      note={`self-hosted loop · ${values.height} · ${values.contentPosition}`}
     >
       <SectionControls groups={groups} values={values} onChange={onChange} />
       <CtaLocationProvider value="coverVideo">
         <CoverVideo
           componentIndex={1}
           backgroundColor={values.backgroundColor as SectionBackgroundColor}
-          videoProvider="vimeo"
-          vimeoUrl={fixtureVimeoUrl}
+          fileUrl={fixtureVideoFileUrl}
           height={values.height as 'auto' | 'full' | 'half'}
           contentPosition={values.contentPosition}
           overlayColor="black"
           overlayOpacity={40}
           content={ptBlocks([
             { text: 'Cover video', style: 'h1' },
-            { text: 'Background video with overlay content. Fixture: Big Buck Bunny (CC-BY Blender Foundation).' },
+            { text: 'Background video with overlay content. Fixture: self-hosted generated loop.' },
           ])}
           cta={fixtureCta}
         />
