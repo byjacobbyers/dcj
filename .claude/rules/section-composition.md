@@ -20,7 +20,7 @@ const bg = normalizeSectionBackground(backgroundColor)
 </section>
 ```
 
-- **Backgrounds** — `lib/section-background.ts` (`transparent | primary | secondary`); the CMS field is `sectionBackgroundColorField()` from `sanity/schemas/fields/`.
+- **Backgrounds** — `lib/section-background.ts` (`transparent | primary | secondary`); the CMS field is `sectionBackgroundColorField()` from `sanity/schemas/fields/`. What each surface means, and the button/accent rules that come with it: `section-surfaces.md`.
 - **Padding** — `sectionPaddingToClass` + `sectionPaddingField()`; never hardcode `py-*` on a section shell.
 - **Copy** — Portable Text in `.content`. Prefer shared content spacing over custom prose hierarchies.
 - **Motion** — `AppearAnimation` (framer-motion) for entrance where peers use it; keep motion purposeful, not decorative noise.

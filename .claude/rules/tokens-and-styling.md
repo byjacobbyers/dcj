@@ -5,4 +5,5 @@
 - **shadcn/ui first** — Build with `components/ui/*`. Check `/design/components` before inventing controls. If a needed primitive is missing, install it with the shadcn CLI (`pnpm dlx shadcn@latest add <component>`) using this repo's `components.json` — then reuse it. Do not hand-roll parallel Button/Input/etc.
 - **Portable Text / section copy** — Wrap CMS rich text in `.content` so type and spacing stay consistent (`globals.css`).
 - **Dark only** — The site hard-codes `class="dark"` on `<html>`. Both palettes exist in `tokens/color.json`, but only the dark values render; keep them in sync when changing colors.
+- **Section surfaces** — `color.surface-secondary` in `tokens/color.json` is the off-gray band's palette; the build emits the `[data-surface=…]` CSS blocks. See `section-surfaces.md`.
 - **Fonts** — `--font-heading` is Major Mono Display (via `next/font` in `app/(site)/fonts.ts`); headings in `.content` use it automatically.

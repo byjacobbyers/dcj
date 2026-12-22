@@ -338,6 +338,7 @@ export type DividerBlock = {
   _type: "dividerBlock";
   active?: boolean;
   anchor?: string;
+  backgroundColor?: "transparent" | "primary" | "secondary";
   size?: "zero" | "small" | "medium" | "large";
 };
 
@@ -345,6 +346,7 @@ export type SpacerBlock = {
   _type: "spacerBlock";
   active?: boolean;
   anchor?: string;
+  backgroundColor?: "transparent" | "primary" | "secondary";
   size?: "small" | "medium" | "large";
 };
 
@@ -2406,6 +2408,7 @@ export type EventQueryResult = {
         _type: "dividerBlock";
         active?: boolean;
         anchor?: string;
+        backgroundColor?: "primary" | "secondary" | "transparent";
         size?: "large" | "medium" | "small" | "zero";
       }
     | {
@@ -2885,6 +2888,7 @@ export type EventQueryResult = {
         _type: "spacerBlock";
         active?: boolean;
         anchor?: string;
+        backgroundColor?: "primary" | "secondary" | "transparent";
         size?: "large" | "medium" | "small";
       }
     | {
@@ -4409,6 +4413,7 @@ export type PageQueryResult = {
         _type: "dividerBlock";
         active?: boolean;
         anchor?: string;
+        backgroundColor?: "primary" | "secondary" | "transparent";
         size?: "large" | "medium" | "small" | "zero";
       }
     | {
@@ -4888,6 +4893,7 @@ export type PageQueryResult = {
         _type: "spacerBlock";
         active?: boolean;
         anchor?: string;
+        backgroundColor?: "primary" | "secondary" | "transparent";
         size?: "large" | "medium" | "small";
       }
     | {
