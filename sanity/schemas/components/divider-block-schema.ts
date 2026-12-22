@@ -1,5 +1,6 @@
 import { defineType, defineField } from 'sanity'
 import { RemoveIcon } from '@sanity/icons/Remove'
+import { sectionBackgroundColorField } from '../fields/section-background-color-field'
 
 export default defineType({
   title: 'Divider Block',
@@ -9,6 +10,7 @@ export default defineType({
   fields: [
     defineField({ title: 'Active?', name: 'active', type: 'boolean', initialValue: true }),
     defineField({ title: 'Anchor', name: 'anchor', type: 'string' }),
+    sectionBackgroundColorField(),
     defineField({
       title: 'Padding',
       name: 'size',

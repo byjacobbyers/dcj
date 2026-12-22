@@ -644,9 +644,10 @@ export function EmbedPlayground() {
 }
 
 export function SpacerPlayground() {
-  const [values, onChange] = useVariantState({ size: 'medium' })
+  const [values, onChange] = useVariantState({ backgroundColor: 'transparent', size: 'medium' })
 
   const groups: ControlGroup[] = [
+    BG_GROUP,
     {
       key: 'size',
       label: 'Size',
@@ -667,16 +668,17 @@ export function SpacerPlayground() {
     >
       <SectionControls groups={groups} values={values} onChange={onChange} />
       <CtaLocationProvider value="spacerBlock">
-        <SpacerBlock size={values.size} />
+        <SpacerBlock size={values.size} backgroundColor={values.backgroundColor as SectionBackgroundColor} />
       </CtaLocationProvider>
     </SectionChrome>
   )
 }
 
 export function DividerPlayground() {
-  const [values, onChange] = useVariantState({ size: 'medium' })
+  const [values, onChange] = useVariantState({ backgroundColor: 'transparent', size: 'medium' })
 
   const groups: ControlGroup[] = [
+    BG_GROUP,
     {
       key: 'size',
       label: 'Size',
@@ -693,7 +695,7 @@ export function DividerPlayground() {
     <SectionChrome id="divider" title="Divider" type="dividerBlock" note={values.size}>
       <SectionControls groups={groups} values={values} onChange={onChange} />
       <CtaLocationProvider value="dividerBlock">
-        <DividerBlock size={values.size} />
+        <DividerBlock size={values.size} backgroundColor={values.backgroundColor as SectionBackgroundColor} />
       </CtaLocationProvider>
     </SectionChrome>
   )

@@ -14,6 +14,11 @@ Project instructions are split under [`.claude/rules/`](.claude/rules/). Claude 
 | `design-gallery-registry.md` | The test that fails until a block is in the gallery, nav, snapshot map and thumbnails |
 | `new-document-checklist.md` | Pipeline for a new document `_type`, and new route groups |
 | `ai-readability.md` | llms.txt, `.md` twins, the serializer gate |
+| `section-surfaces.md` | What primary/secondary surfaces mean; buttons and accents follow the surface |
+| `print-and-copy-for-ai.md` | Light-mode printing, Print/Copy-for-AI buttons and their toggles |
+| `contact-form.md` | Contact route: recipients env, honeypots, the required checkbox |
+| `reports.md` | Studio Reports tab + "Jam Reports" App SDK app, auth, deploy |
+| `studio-conventions.md` | Retired collections, global create menu, disabled plugins |
 
 **Adding a rule:** create `.claude/rules/<topic>.md`.
 
