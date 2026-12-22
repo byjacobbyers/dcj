@@ -26,7 +26,7 @@ const SOCIAL_TEXT = [
 ] as const
 
 const iconButtonClass =
-  'flex h-10 w-10 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none'
+  'flex h-10 w-10 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none'
 
 export default function TeamMemberBlock({
   active = true,
@@ -103,7 +103,7 @@ export default function TeamMemberBlock({
                 <li>
                   <a
                     href={`mailto:${member.email}`}
-                    className="text-sm text-primary no-underline hover:no-underline"
+                    className="text-sm text-foreground no-underline hover:no-underline"
                   >
                     {member.email}
                   </a>
@@ -128,7 +128,7 @@ export default function TeamMemberBlock({
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-1 text-sm text-primary no-underline hover:no-underline"
+                    className="px-1 text-sm text-foreground no-underline hover:no-underline"
                   >
                     {label}
                   </a>

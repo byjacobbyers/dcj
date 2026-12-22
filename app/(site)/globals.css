@@ -303,13 +303,14 @@
     @apply text-body font-mono;
   }
 
-  /* Highlight decorator from portable text — primary color from theme */
+  /* Highlight decorator from portable text — accent via foreground so it
+     stays readable on every section surface */
   .content mark {
-    @apply text-primary bg-transparent;
+    @apply text-foreground bg-transparent;
   }
 
   .content a {
-    @apply text-body text-primary underline underline-offset-4;
+    @apply text-body text-foreground underline underline-offset-4;
   }
 
   .content ul {

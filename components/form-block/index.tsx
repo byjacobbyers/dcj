@@ -12,7 +12,7 @@ import { Switch } from '@/components/ui/switch'
 import { trackEvent } from '@/lib/gtm'
 import {
   normalizeSectionBackground,
-  formSectionSurfaceClasses,
+  sectionSemanticSurfaceClasses,
   sectionSurfaceAttrs,
 } from '@/lib/section-background'
 import { sectionPaddingToClass } from '@/lib/section-padding'
@@ -141,7 +141,7 @@ export default function FormBlock({
       {...sectionSurfaceAttrs(bg)}
       className={cn(
         'form-block w-full flex justify-center px-5',
-        formSectionSurfaceClasses(bg),
+        sectionSemanticSurfaceClasses(bg),
         sectionPaddingToClass(sectionPadding, 'default')
       )}
     >

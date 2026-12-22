@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import {
-  formSectionSurfaceClasses,
   normalizeSectionBackground,
   sectionSemanticSurfaceClasses,
   sectionSurfaceAttrs,
@@ -37,13 +36,5 @@ describe('sectionSurfaceAttrs', () => {
     expect(sectionSurfaceAttrs('primary')).toEqual({ 'data-surface': 'primary' })
     expect(sectionSurfaceAttrs('secondary')).toEqual({ 'data-surface': 'secondary' })
     expect(sectionSurfaceAttrs('transparent')).toEqual({})
-  })
-})
-
-describe('formSectionSurfaceClasses', () => {
-  it('uses solid tokens per background', () => {
-    expect(formSectionSurfaceClasses('transparent')).toContain('bg-transparent')
-    expect(formSectionSurfaceClasses('secondary')).toContain('bg-secondary')
-    expect(formSectionSurfaceClasses('primary')).toContain('bg-primary')
   })
 })

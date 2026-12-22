@@ -57,7 +57,7 @@ export default function HeroBlock({
               ) : null}
               {cta?.active && cta?.route ? (
                 <div className="flex">
-                  <Button asChild variant={bg === 'secondary' ? 'secondary' : 'default'} className="mt-5">
+                  <Button asChild className="mt-5">
                     <Route data={cta.route as Parameters<typeof Route>[0]['data']}>
                       {(cta.route as { title?: string }).title || 'Learn More'}
                     </Route>
@@ -74,7 +74,7 @@ export default function HeroBlock({
               ) : null}
               {cta?.active && cta?.route ? (
                 <div className="flex">
-                  <Button asChild variant={bg === 'secondary' ? 'secondary' : 'default'} className="mt-5">
+                  <Button asChild className="mt-5">
                     <Route data={cta.route as Parameters<typeof Route>[0]['data']}>
                       {(cta.route as { title?: string }).title || 'Learn More'}
                     </Route>

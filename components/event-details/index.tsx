@@ -29,7 +29,7 @@ export default function EventDetails({
   const end = endDate && endDate !== startDate ? formatFullDate(parseSanityDate(endDate)) : null
   const contactValue: ReactNode =
     contact && EMAIL.test(contact.trim()) ? (
-      <a href={`mailto:${contact.trim()}`} className="text-primary underline underline-offset-4">
+      <a href={`mailto:${contact.trim()}`} className="text-foreground underline underline-offset-4">
         {contact.trim()}
       </a>
     ) : (
