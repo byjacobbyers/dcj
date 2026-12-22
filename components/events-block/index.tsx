@@ -108,7 +108,7 @@ export default function EventsBlock({
                             <p className="text-sm tracking-wide text-muted-foreground uppercase">{meta}</p>
                           ) : null}
                           {happening ? (
-                            <span className="text-sm font-semibold tracking-wide text-primary uppercase">
+                            <span className="text-sm font-semibold tracking-wide text-foreground uppercase">
                               Happening now
                             </span>
                           ) : null}
@@ -120,7 +120,7 @@ export default function EventsBlock({
                         </div>
                         <h3 className="text-h4">{event.title}</h3>
                         {event.price ? <p className="text-base text-muted-foreground">{event.price}</p> : null}
-                        <span className="mt-1 text-sm font-medium tracking-wider text-primary uppercase">
+                        <span className="mt-1 text-sm font-medium tracking-wider text-foreground uppercase">
                           Details
                         </span>
                       </CardContent>
@@ -136,7 +136,6 @@ export default function EventsBlock({
           <div className="mt-10 flex justify-center">
             <Button
               type="button"
-              variant={bg === 'secondary' ? 'secondary' : 'default'}
               onClick={() => setVisibleCount((n) => Math.min(n + pageSize, events.length))}
             >
               Load more

@@ -111,7 +111,7 @@ export default function ColumnBlock({
                     {column.cta && column.cta.active && column.cta.route && (
                       <CardFooter className="mt-auto justify-center border-t pt-6">
                         <Route data={column.cta.route as Parameters<typeof Route>[0]['data']}>
-                          <Button variant="secondary">
+                          <Button>
                             {String((column.cta.route as { title?: string }).title || 'Learn More')}
                           </Button>
                         </Route>
@@ -130,7 +130,7 @@ export default function ColumnBlock({
           ) : null}
           {cta?.active && cta?.route ? (
             <div className={cn('mt-6 flex w-full', ctaRowJustifyClass)}>
-              <Button asChild variant={bg === 'secondary' ? 'secondary' : 'default'} className="mt-5">
+              <Button asChild className="mt-5">
                 <Route data={cta.route as Parameters<typeof Route>[0]['data']}>
                   {(cta.route as { title?: string }).title || 'Learn More'}
                 </Route>

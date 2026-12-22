@@ -21,10 +21,3 @@ export function sectionSurfaceAttrs(bg: SectionBackgroundColor): {
   if (bg === 'primary' || bg === 'secondary') return { 'data-surface': bg }
   return {}
 }
-
-/** Form block uses solid primary/secondary tokens instead of semantic `bg-background`. */
-export function formSectionSurfaceClasses(bg: SectionBackgroundColor): string {
-  if (bg === 'transparent') return 'bg-transparent text-foreground'
-  if (bg === 'secondary') return 'bg-secondary text-secondary-foreground'
-  return 'bg-primary text-primary-foreground'
-}

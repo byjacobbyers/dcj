@@ -108,7 +108,7 @@ export default function PostsBlock({
                           {post.excerpt}
                         </p>
                       ) : null}
-                      <span className="mt-1 text-sm font-medium tracking-wider text-primary uppercase no-underline">
+                      <span className="mt-1 text-sm font-medium tracking-wider text-foreground uppercase no-underline">
                         Read more
                       </span>
                     </CardContent>

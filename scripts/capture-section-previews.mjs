@@ -36,7 +36,9 @@ const SECTIONS = [
 async function main() {
   await mkdir(OUT_DIR, { recursive: true })
 
-  const browser = await chromium.launch()
+  const browser = await chromium.launch(
+    process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}
+  )
   const page = await browser.newPage({
     viewport: { width: 1280, height: 900 },
     deviceScaleFactor: 1,
