@@ -53,8 +53,9 @@ export const fixtureCta = {
  */
 export const fixtureImage = { alt: 'Placeholder image' }
 
-/** Public Vimeo clip so video blocks render without a Mux playback ID. */
-export const fixtureVimeoUrl = 'https://vimeo.com/76979871'
+/** Rights-safe Vimeo clip so video blocks render without a Mux playback ID:
+ * Big Buck Bunny, (c) Blender Foundation, CC-BY (vimeo.com/1084537). */
+export const fixtureVimeoUrl = 'https://vimeo.com/1084537'
 
 export const fixtureEmbedHtml = `<iframe title="Embed fixture" srcdoc="<body style='margin:0;display:flex;align-items:center;justify-content:center;min-height:280px;font-family:ui-monospace,monospace;background:#f4f4f5;color:#737373;letter-spacing:0.15em'>EMBED SLOT</body>" style="width:100%;min-height:300px;border:0"></iframe>`
 
