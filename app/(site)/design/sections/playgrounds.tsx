@@ -132,7 +132,7 @@ export function CoverVideoPlayground() {
       id="cover-video"
       title="Cover video"
       type="coverVideo"
-      note={`vimeo fixture · ${values.height} · ${values.contentPosition}`}
+      note={`Big Buck Bunny (CC-BY Blender) · ${values.height} · ${values.contentPosition}`}
     >
       <SectionControls groups={groups} values={values} onChange={onChange} />
       <CtaLocationProvider value="coverVideo">
@@ -147,7 +147,7 @@ export function CoverVideoPlayground() {
           overlayOpacity={40}
           content={ptBlocks([
             { text: 'Cover video', style: 'h1' },
-            { text: 'Background video with overlay content. Fixture uses a public Vimeo clip.' },
+            { text: 'Background video with overlay content. Fixture: Big Buck Bunny (CC-BY Blender Foundation).' },
           ])}
           cta={fixtureCta}
         />
@@ -358,7 +358,7 @@ export function VideoPlayground() {
       id="video"
       title="Video"
       type="videoBlock"
-      note={`vimeo fixture · ${values.maxWidth} · ${values.backgroundColor}`}
+      note={`Big Buck Bunny (CC-BY Blender) · ${values.maxWidth} · ${values.backgroundColor}`}
     >
       <SectionControls groups={groups} values={values} onChange={onChange} />
       <CtaLocationProvider value="videoBlock">
