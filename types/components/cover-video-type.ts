@@ -9,6 +9,8 @@ export type CoverVideoMuxAsset = {
 export type CoverVideoCta = { active?: boolean; route?: unknown } | null
 
 export type CoverVideoProps = {
+  /** Plain video file URL — used by the design-gallery fixtures; not in the CMS schema. */
+  fileUrl?: string
   active?: boolean
   componentIndex?: number
   sectionPadding?: SectionPaddingValue | null

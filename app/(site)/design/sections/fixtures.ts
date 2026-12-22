@@ -51,7 +51,16 @@ export const fixtureCta = {
  * whenever `asset` is missing, so blocks show wireframe media slots without
  * hitting the Sanity CDN. Do NOT add an `asset` key — urlFor would throw.
  */
-export const fixtureImage = { alt: 'Placeholder image' }
+export const fixtureImage = {
+  alt: 'Abstract gradient fixture',
+  asset: {
+    url: 'https://cdn.sanity.io/images/4mychwgu/production/1d478e86f4d95a054ad6a4a34bdfd854ee4684ba-2400x1350.jpg',
+  },
+}
+
+/** Self-hosted looping clip (generated, CC0) so the cover video is full-bleed
+ * on every screen — Vimeo's background mode needs a paid account. */
+export const fixtureVideoFileUrl = '/fixtures/cover-loop.mp4'
 
 /** Rights-safe Vimeo clip so video blocks render without a Mux playback ID:
  * Big Buck Bunny, (c) Blender Foundation, CC-BY (vimeo.com/1084537). */
