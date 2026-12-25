@@ -66,12 +66,12 @@ export default function EventSingle({ event }: EventSingleProps) {
       <section
         className={
           image
-            ? 'container grid w-full items-start gap-8 px-5 lg:grid-cols-[1.4fr_1fr] lg:gap-10'
+            ? 'container grid w-full grid-cols-[minmax(0,1fr)] items-start gap-8 px-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10'
             : 'container flex w-full max-w-2xl justify-center px-5'
         }
       >
         {image ? (
-          <div className="event-poster overflow-hidden rounded-md border border-border">
+          <div className="event-poster min-w-0 overflow-hidden rounded-md border border-border">
             <SanityImage
               image={image}
               fill={false}
@@ -82,7 +82,7 @@ export default function EventSingle({ event }: EventSingleProps) {
             />
           </div>
         ) : null}
-        <EventDetails soldOut={soldOut} {...details} className="w-full p-6 md:p-8" />
+        <EventDetails soldOut={soldOut} {...details} className="w-full min-w-0 p-6 md:p-8" />
       </section>
 
       <Sections body={sections as Array<{ _type?: string }>} />
